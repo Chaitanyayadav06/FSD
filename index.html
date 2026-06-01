@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hospital Appointment System</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">🏥 MediCare Hospital</div>
+            <div class="nav-links" id="navLinks">
+                <a href="#" onclick="showHome()" class="nav-link">Home</a>
+                <a href="#" onclick="showDoctorLogin()" class="nav-link">Doctor Login</a>
+                <a href="#" onclick="showPatientLogin()" class="nav-link">Patient Login</a>
+                <a href="#" onclick="logout()" class="nav-link" id="logoutBtn" style="display:none;">Logout</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Home Page -->
+    <div id="homePage" class="page">
+        <div class="container">
+            <div class="hero">
+                <h1>Welcome to MediCare Hospital</h1>
+                <p>Book Appointments with Doctors Online</p>
+            </div>
+
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">👨‍⚕️</div>
+                    <h3>For Doctors</h3>
+                    <p>Manage your schedule and appointments</p>
+                    <button onclick="showDoctorSignup()" class="btn btn-primary">Doctor Sign Up</button>
+                    <button onclick="showDoctorLogin()" class="btn btn-secondary">Doctor Login</button>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">👨‍⚕️</div>
+                    <h3>For Patients</h3>
+                    <p>Find doctors and book appointments</p>
+                    <button onclick="showPatientSignup()" class="btn btn-primary">Patient Sign Up</button>
+                    <button onclick="showPatientLogin()" class="btn btn-secondary">Patient Login</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Doctor Sign Up Page -->
+    <div id="doctorSignupPage" class="page" style="display:none;">
+        <div class="container">
+            <div class="form-container">
+                <h2>Doctor Registration</h2>
+                <form onsubmit="doctorSignup(event)">
+                    <input type="text" placeholder="Full Name" id="doctorName" required>
+                    <input type="email" placeholder="Email" id="doctorEmail" required>
+                    <input type="tel" placeholder="Phone Number" id="doctorPhone" required>
+                    <select id="doctorSpeciality" required>
+                        <option value="">Select Speciality</option>
+                        <option value="Cardiology">Cardiology</option>
+                        <option value="Neurology">Neurology</option>
+                        <option value="Dermatology">Dermatology</option>
+                        <option value="Pediatrics">Pediatrics</option>
+                        <option value="Orthopedics">Orthopedics</option>
+                        <option value="General Practice">General Practice</option>
+                        <option value="Psychiatry">Psychiatry</option>
+                        <option value="ENT">ENT</option>
+                    </select>
+                    <input type="number" placeholder="Years of Experience" id="doctorExperience" min="0" required>
+                    <input type="password" placeholder="Password" id="doctorSignupPassword" required>
+                    <input type="password" placeholder="Confirm Password" id="doctorConfirmPassword" required>
+                    <button type="submit" class="btn btn-primary">Sign Up</button>
+                    <button type="button" onclick="showHome()" class="btn btn-secondary">Back</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Doctor Login Page -->
+    <div id="doctorLoginPage" class="page" style="display:none;">
+        <div class="container">
+            <div class="form-container">
+                <h2>Doctor Login</h2>
+                <form onsubmit="doctorLogin(event)">
+                    <input type="email" placeholder="Email" id="doctorLoginEmail" required>
+                    <input type="password" placeholder="Password" id="doctorLoginPassword" required>
+                    <button type="submit" class="btn btn-primary">Login</button>
+                    <button type="button" onclick="showHome()" class="btn btn-secondary">Back</button>
+                    <p class="form-link">Don't have an account? <a href="#" onclick="showDoctorSignup()">Sign up here</a></p>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Doctor Dashboard -->
+    <div id="doctorDashboardPage" class="page" style="display:none;">
+        <div class="container">
+            <div class="dashboard-header">
+                <h2>Welcome Dr. <span id="doctorDashboardName"></span></h2>
+                <p>Specialty: <span id="doctorDashboardSpeciality"></span></p>
+            </div>
+
+            <div class="dashboard-content">
+                <div class="appointments-section">
+                    <h3>📅 Your Appointments</h3>
+                    <div id="doctorAppointmentsList" class="appointments-list">
+                        <p>No appointments yet</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Patient Sign Up Page -->
+    <div id="patientSignupPage" class="page" style="display:none;">
+        <div class="container">
+            <div class="form-container">
+                <h2>Patient Registration</h2>
+                <form onsubmit="patientSignup(event)">
+                    <input type="text" placeholder="Full Name" id="patientName" required>
+                    <input type="email" placeholder="Email" id="patientEmail" required>
+                    <input type="tel" placeholder="Phone Number" id="patientPhone" required>
+                    <input type="number" placeholder="Age" id="patientAge" min="1" max="120" required>
+                    <select id="patientGender" required>
+                        <option value="">Select Gender</option>
+                        <option value="Male">Male</option>
+                        <option value="Female">Female</option>
+                        <option value="Other">Other</option>
+                    </select>
+                    <input type="password" placeholder="Password" id="patientSignupPassword" required>
+                    <input type="password" placeholder="Confirm Password" id="patientConfirmPassword" required>
+                    <button type="submit" class="btn btn-primary">Sign Up</button>
+                    <button type="button" onclick="showHome()" class="btn btn-secondary">Back</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Patient Login Page -->
+    <div id="patientLoginPage" class="page" style="display:none;">
+        <div class="container">
+            <div class="form-container">
+                <h2>Patient Login</h2>
+                <form onsubmit="patientLogin(event)">
+                    <input type="email" placeholder="Email" id="patientLoginEmail" required>
+                    <input type="password" placeholder="Password" id="patientLoginPassword" required>
+                    <button type="submit" class="btn btn-primary">Login</button>
+                    <button type="button" onclick="showHome()" class="btn btn-secondary">Back</button>
+                    <p class="form-link">Don't have an account? <a href="#" onclick="showPatientSignup()">Sign up here</a></p>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Patient Dashboard -->
+    <div id="patientDashboardPage" class="page" style="display:none;">
+        <div class="container">
+            <div class="dashboard-header">
+                <h2>Welcome <span id="patientDashboardName"></span></h2>
+            </div>
+
+            <div class="dashboard-content">
+                <div class="row">
+                    <!-- Doctors List -->
+                    <div class="col-left">
+                        <div class="doctors-section">
+                            <h3>👨‍⚕️ Available Doctors</h3>
+                            <div class="filter-section">
+                                <label for="specialityFilter">Filter by Specialty:</label>
+                                <select id="specialityFilter" onchange="filterDoctors()">
+                                    <option value="">All Specialties</option>
+                                    <option value="Cardiology">Cardiology</option>
+                                    <option value="Neurology">Neurology</option>
+                                    <option value="Dermatology">Dermatology</option>
+                                    <option value="Pediatrics">Pediatrics</option>
+                                    <option value="Orthopedics">Orthopedics</option>
+                                    <option value="General Practice">General Practice</option>
+                                    <option value="Psychiatry">Psychiatry</option>
+                                    <option value="ENT">ENT</option>
+                                </select>
+                            </div>
+                            <div id="doctorsList" class="doctors-list"></div>
+                        </div>
+                    </div>
+
+                    <!-- My Appointments -->
+                    <div class="col-right">
+                        <div class="my-appointments-section">
+                            <h3>📅 My Appointments</h3>
+                            <div id="patientAppointmentsList" class="appointments-list">
+                                <p>No appointments yet</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Booking Modal -->
+    <div id="bookingModal" class="modal" style="display:none;">
+        <div class="modal-content">
+            <span class="close" onclick="closeBookingModal()">&times;</span>
+            <h2>Book Appointment</h2>
+            <form onsubmit="bookAppointment(event)">
+                <div id="doctorDetails"></div>
+                <input type="hidden" id="selectedDoctorId">
+                <input type="date" id="appointmentDate" required min=""></input>
+                <select id="timeSlot" required>
+                    <option value="">Select Time Slot</option>
+                    <option value="09:00-09:30">9:00 AM - 9:30 AM</option>
+                    <option value="09:30-10:00">9:30 AM - 10:00 AM</option>
+                    <option value="10:00-10:30">10:00 AM - 10:30 AM</option>
+                    <option value="10:30-11:00">10:30 AM - 11:00 AM</option>
+                    <option value="11:00-11:30">11:00 AM - 11:30 AM</option>
+                    <option value="14:00-14:30">2:00 PM - 2:30 PM</option>
+                    <option value="14:30-15:00">2:30 PM - 3:00 PM</option>
+                    <option value="15:00-15:30">3:00 PM - 3:30 PM</option>
+                    <option value="15:30-16:00">3:30 PM - 4:00 PM</option>
+                    <option value="16:00-16:30">4:00 PM - 4:30 PM</option>
+                </select>
+                <textarea id="appointmentReason" placeholder="Reason for visit" rows="3"></textarea>
+                <button type="submit" class="btn btn-primary">Book Appointment</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
